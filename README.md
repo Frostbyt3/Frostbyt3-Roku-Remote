@@ -101,6 +101,7 @@ Discovery can occasionally miss a device; multiple SSDP attempts improve resilie
 
 ## License
 
-A distribution license has not yet been specified.
+Frostbyt3 Roku Remote is licensed under the FBL License.
+See [LICENSE](https://github.com/Frostbyt3/Frostbyt3-Roku-Remote/blob/main/LICENSE) for details.
 
 Developed by **Frostbyt3 Gaming LLC**. This is an independent application and is not affiliated with or endorsed by Roku.

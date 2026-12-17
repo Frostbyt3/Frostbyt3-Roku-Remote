@@ -1,21 +1,73 @@
-MIT License
+FROSTBYT3 LICENSE (FBL)
+Version 1.0 — December 2026
 
 Copyright (c) 2026 Frostbyt3 Gaming LLC
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. Permissions
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and its associated source code, documentation, and resources (the "Software"), to:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- Use the Software for personal, educational, or business purposes.
+- Inspect, study, and modify the source code.
+- Create derivative works based on the Software.
+- Distribute original or modified versions of the Software free of charge.
+- Submit modifications, improvements, and contributions to the original project.
+
+These permissions are subject to the conditions outlined below.
+
+## 2. Commercial Redistribution
+
+The Software and any derivative works must remain free of charge.
+
+No individual, organization, or entity may sell, license for a fee, rent, or otherwise commercially monetize the distribution of the Software or any derivative work without prior written permission from the copyright holder.
+
+The Software may not be placed behind a paywall, paid subscription, or mandatory donation requirement.
+
+Use of the Software within a commercial or business environment is permitted, provided that the Software itself is not commercially redistributed or monetized.
+
+## 3. Source Code Availability
+
+Any publicly distributed modified or derivative version of the Software must:
+
+- Make its complete corresponding source code publicly available, free of charge.
+- Remain licensed under this license.
+- Clearly identify that modifications have been made.
+- Retain all original copyright, attribution, and license notices.
+
+Private modifications that are not distributed are not required to be published.
+
+## 4. Attribution and Branding
+
+The original copyright notice and this license must be included in all distributed copies or substantial portions of the Software.
+
+The Frostbyt3 name, logos, and associated branding remain the property of their respective owners.
+
+Modified or derivative versions may not falsely represent themselves as official Frostbyt3 products or imply endorsement, sponsorship, or affiliation without prior written permission.
+
+This license does not grant ownership of or unrestricted rights to any trademarks or branding.
+
+## 5. Third-Party Components
+
+Third-party libraries, dependencies, assets, and other components included with or used by the Software remain subject to their respective licenses.
+
+Nothing in this license overrides the licensing terms of third-party components.
+
+## 6. Termination
+
+Any violation of the terms of this license automatically terminates the permissions granted to the violating party.
+
+Upon termination, the violating party must cease any use, modification, or distribution that relies upon permissions granted by this license.
+
+## 7. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+## 8. Limitation of Liability
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER, AUTHORS, CONTRIBUTORS, OR DISTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE.
+
+## 9. Reserved Rights
+
+All rights not expressly granted under this license are reserved by the copyright holder.
+
+Exceptions to the terms of this license may be granted through prior written permission from the copyright holder.
