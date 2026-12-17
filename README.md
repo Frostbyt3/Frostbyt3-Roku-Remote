@@ -11,10 +11,11 @@ The interface is inspired by the physical Roku remote, with a custom charcoal an
 - Device identity verification and last-device persistence.
 - Optional automatic reconnection to the last device.
 - Physical-style directional pad, OK, Home, Back, Instant Replay, Options, and playback controls.
+- Collapsible text input for typing or pasting into Roku search fields, with Enter-to-send and remote Backspace.
 - Conditional power, sleep, and volume controls based on device capabilities.
 - Local settings stored as JSON.
 
-Press-and-hold controls, keyboard input, application shortcuts, and a dedicated settings interface are planned. See [TODO.md](TODO.md).
+Press-and-hold controls, keyboard navigation shortcuts, application shortcuts, and a dedicated settings interface are planned. See [TODO.md](TODO.md).
 
 ## Requirements
 

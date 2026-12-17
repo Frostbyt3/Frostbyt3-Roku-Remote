@@ -30,10 +30,11 @@
 ## Keyboard and text input
 
 - [ ] Add keyboard shortcuts: arrow keys, Enter for OK, Escape for Back, and playback shortcuts.
-- [ ] Add a keyboard icon and dedicated text input mode.
-- [ ] Implement literal character input using ECP `Lit_` keypresses.
-- [ ] Send characters sequentially with appropriate URL encoding; support spaces, punctuation, and pasted text.
-- [ ] Implement Backspace and test special characters and Unicode compatibility.
+- [x] Add a keyboard icon and dedicated text input mode.
+- [x] Implement literal character input using ECP `Lit_` keypresses.
+- [x] Send characters sequentially with appropriate URL encoding; support spaces, punctuation, and pasted text.
+- [x] Implement a Roku Backspace control.
+- [ ] Test special characters and Unicode compatibility on physical Roku devices.
 - [ ] Prevent navigation shortcuts from interfering with text entry.
 - [ ] Test search and text input in multiple Roku applications; document app-specific limitations.
 
