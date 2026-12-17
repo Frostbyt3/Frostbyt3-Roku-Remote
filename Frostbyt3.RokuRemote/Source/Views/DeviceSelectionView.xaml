@@ -1,0 +1,414 @@
+﻿<UserControl x:Class="Frostbyt3.RokuRemote.Source.Views.DeviceSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700"
+             d:DesignWidth="460">
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Application Branding -->
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,28">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Text="FROSTBYT3"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource AccentBrush}" />
+
+                <TextBlock Text=" GAMING"
+                           FontSize="22"
+                           FontWeight="Bold" />
+
+            </StackPanel>
+
+            <TextBlock Text="ROKU REMOTE"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,4,0,0" />
+
+        </StackPanel>
+
+
+        <!-- Device Selection Header -->
+
+        <Grid Grid.Row="1"
+              Margin="0,0,0,16">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Select a device"
+                           Style="{StaticResource HeadingTextStyle}" />
+
+                <TextBlock Text="Choose a Roku on your network."
+                           Style="{StaticResource SecondaryTextStyle}"
+                           TextWrapping="Wrap"
+                           Margin="0,6,0,0" />
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Style="{StaticResource IconButtonStyle}"
+                    Command="{Binding RefreshCommand}"
+                    ToolTip="Refresh devices"
+                    AutomationProperties.Name="Refresh devices"
+                    VerticalAlignment="Center"
+                    Margin="12,0,0,0">
+
+                <Viewbox Width="18"
+                         Height="18">
+
+                    <Path Data="M 20,7 A 9,9 0 1 0 21,15 M 20,1 L 20,7 L 14,7"
+                          Stroke="{DynamicResource TextPrimaryBrush}"
+                          StrokeThickness="2"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" />
+
+                </Viewbox>
+
+            </Button>
+
+        </Grid>
+
+
+        <!-- Discovered Devices -->
+
+        <Grid Grid.Row="2"
+              Margin="0,0,0,16">
+
+            <ListBox ItemsSource="{Binding Devices}"
+                     SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                     ItemContainerStyle="{StaticResource DeviceListItemStyle}">
+
+                <ListBox.Style>
+                    <Style TargetType="ListBox"
+                           BasedOn="{StaticResource DeviceListStyle}">
+
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsBusy}"
+                                         Value="True">
+                                <Setter Property="IsEnabled"
+                                        Value="False" />
+                            </DataTrigger>
+                        </Style.Triggers>
+
+                    </Style>
+                </ListBox.Style>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Device Icon -->
+
+                            <Border Grid.Column="0"
+                                    Width="44"
+                                    Height="44"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource SurfaceElevatedBrush}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,14,0">
+
+                                <Viewbox Width="24"
+                                         Height="24">
+
+                                    <Path Data="M 3,3 L 21,3 L 21,17 L 3,17 Z M 12,17 L 12,21 M 7,21 L 17,21"
+                                          Stroke="{DynamicResource AccentBrush}"
+                                          StrokeThickness="1.6"
+                                          StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round" />
+
+                                </Viewbox>
+
+                            </Border>
+
+                            <!-- Device Information -->
+
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" />
+
+                                <TextBlock Text="{Binding ModelName}"
+                                           Style="{StaticResource SecondaryTextStyle}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,3,0,0" />
+
+                                <TextBlock Text="{Binding IpAddress}"
+                                           Style="{StaticResource MutedTextStyle}"
+                                           Margin="0,4,0,0" />
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+
+            </ListBox>
+
+
+            <!-- Empty State -->
+
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsHitTestVisible="False">
+
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+
+                        <Style.Triggers>
+
+                            <MultiDataTrigger>
+
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding HasDevices}"
+                                               Value="False" />
+
+                                    <Condition Binding="{Binding IsBusy}"
+                                               Value="False" />
+                                </MultiDataTrigger.Conditions>
+
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+
+                            </MultiDataTrigger>
+
+                        </Style.Triggers>
+
+                    </Style>
+                </StackPanel.Style>
+
+                <Viewbox Width="42"
+                         Height="42"
+                         Margin="0,0,0,14">
+
+                    <Path Data="M 3,3 L 21,3 L 21,17 L 3,17 Z M 12,17 L 12,21 M 7,21 L 17,21"
+                          Stroke="{DynamicResource TextMutedBrush}"
+                          StrokeThickness="1.4"
+                          StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+
+                </Viewbox>
+
+                <TextBlock Text="No devices found"
+                           Style="{StaticResource SectionHeadingTextStyle}"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="Refresh the list or connect manually."
+                           Style="{StaticResource SecondaryTextStyle}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,6,0,0" />
+
+            </StackPanel>
+
+
+            <!-- Discovery Loading State -->
+
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsHitTestVisible="False">
+
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+
+                        <Style.Triggers>
+
+                            <MultiDataTrigger>
+
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsBusy}"
+                                               Value="True" />
+
+                                    <Condition Binding="{Binding HasDevices}"
+                                               Value="False" />
+                                </MultiDataTrigger.Conditions>
+
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+
+                            </MultiDataTrigger>
+
+                        </Style.Triggers>
+
+                    </Style>
+                </StackPanel.Style>
+
+                <ProgressBar Width="160"
+                             Height="4"
+                             IsIndeterminate="True"
+                             Foreground="{DynamicResource AccentBrush}"
+                             Background="{DynamicResource SurfaceElevatedBrush}"
+                             BorderThickness="0" />
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           Style="{StaticResource SecondaryTextStyle}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,14,0,0" />
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- Connection Actions -->
+
+        <Grid Grid.Row="3"
+      Margin="0,0,0,20">
+
+            <Button Content="Connect to device"
+            Command="{Binding ConnectCommand}"
+            MinHeight="42">
+
+                <Button.Style>
+                    <Style TargetType="Button"
+                   BasedOn="{StaticResource PrimaryButtonStyle}">
+
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsBusy}"
+                                 Value="True">
+
+                                <Setter Property="Visibility"
+                                Value="Collapsed" />
+
+                            </DataTrigger>
+                        </Style.Triggers>
+
+                    </Style>
+                </Button.Style>
+
+            </Button>
+
+            <Button Content="Cancel"
+            Command="{Binding CancelCommand}"
+            MinHeight="42"
+            Visibility="{Binding IsBusy,
+                Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+        </Grid>
+
+
+        <!-- Manual Connection -->
+
+        <Border Grid.Row="4"
+                Style="{StaticResource CardStyle}"
+                Margin="0,0,0,20">
+
+            <StackPanel>
+
+                <TextBlock Text="Connect manually"
+                           Style="{StaticResource SectionHeadingTextStyle}" />
+
+                <TextBlock Text="Enter your Roku's local IP address."
+                           Style="{StaticResource SecondaryTextStyle}"
+                           TextWrapping="Wrap"
+                           Margin="0,5,0,12" />
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Column="0"
+                             Text="{Binding ManualIpAddress,
+                                 UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Example: 192.168.1.121"
+                             AutomationProperties.Name="Roku IP address"
+                             Margin="0,0,8,0" />
+
+                    <Button Grid.Column="1"
+                            Content="Connect"
+                            Command="{Binding ManualConnectCommand}" />
+
+                </Grid>
+
+            </StackPanel>
+
+        </Border>
+
+
+        <!-- Preferences and Status -->
+
+        <StackPanel Grid.Row="5">
+
+            <CheckBox Content="Automatically reconnect to last device"
+                      IsChecked="{Binding AutoReconnect,
+                          Mode=TwoWay,
+                          UpdateSourceTrigger=PropertyChanged}"
+                      Command="{Binding SavePreferencesCommand}"
+                      Margin="0,0,0,18" />
+
+            <Border Height="1"
+                    Background="{DynamicResource BorderBrush}"
+                    Margin="0,0,0,12" />
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding StatusMessage}"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Column="1"
+                           Text="Frostbyt3 Gaming"
+                           Style="{StaticResource MutedTextStyle}"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0" />
+
+            </Grid>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

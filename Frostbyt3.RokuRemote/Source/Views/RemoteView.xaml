@@ -1,0 +1,686 @@
+﻿<UserControl x:Class="Frostbyt3.RokuRemote.Source.Views.RemoteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700"
+             d:DesignWidth="460">
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <!-- ================================================== -->
+        <!-- Connected Device Header                            -->
+        <!-- ================================================== -->
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Change Device -->
+
+            <Button Grid.Column="0"
+                    Style="{StaticResource IconButtonStyle}"
+                    Command="{Binding ChangeDeviceCommand}"
+                    ToolTip="Change device"
+                    AutomationProperties.Name="Change device"
+                    VerticalAlignment="Center">
+
+                <Viewbox Width="18" Height="18">
+                    <Path Data="M 19,12 L 5,12 M 12,5 L 5,12 L 12,19"
+                          Stroke="{DynamicResource TextPrimaryBrush}"
+                          StrokeThickness="2"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" />
+                </Viewbox>
+
+            </Button>
+
+            <!-- Device Information -->
+
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Margin="12,0">
+
+                <TextBlock Text="{Binding DeviceName}"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis" />
+
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,4,0,0">
+
+                    <Ellipse Width="7"
+                             Height="7"
+                             Fill="{DynamicResource SuccessBrush}"
+                             VerticalAlignment="Center"
+                             Margin="0,0,6,0" />
+
+                    <TextBlock Text="{Binding DeviceIpAddress}"
+                               Style="{StaticResource SecondaryTextStyle}" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+            <!-- Settings -->
+
+            <Button Grid.Column="2"
+                    Style="{StaticResource IconButtonStyle}"
+                    Command="{Binding OpenSettingsCommand}"
+                    ToolTip="Settings"
+                    AutomationProperties.Name="Settings"
+                    VerticalAlignment="Center">
+
+                <Viewbox Width="20" Height="20">
+
+                    <Grid Width="24" Height="24">
+
+                        <Path Data="M 10,2 L 14,2 L 15,5 L 18,6
+                                    L 21,5 L 23,9 L 21,12 L 23,15
+                                    L 21,19 L 18,18 L 15,19 L 14,22
+                                    L 10,22 L 9,19 L 6,18 L 3,19
+                                    L 1,15 L 3,12 L 1,9 L 3,5
+                                    L 6,6 L 9,5 Z"
+                              Stroke="{DynamicResource TextPrimaryBrush}"
+                              StrokeThickness="1.5"
+                              StrokeLineJoin="Round" />
+
+                        <Ellipse Width="7"
+                                 Height="7"
+                                 Stroke="{DynamicResource TextPrimaryBrush}"
+                                 StrokeThickness="1.5" />
+
+                    </Grid>
+
+                </Viewbox>
+
+            </Button>
+
+        </Grid>
+
+
+        <!-- ================================================== -->
+        <!-- Remote Body                                        -->
+        <!-- ================================================== -->
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False">
+
+            <StackPanel HorizontalAlignment="Center"
+                        Width="280"
+                        Margin="0,4,0,12">
+
+
+                <!-- Power Button -->
+
+                <Button Style="{StaticResource RemotePowerButtonStyle}"
+                        Command="{Binding KeyPressCommand}"
+                        CommandParameter="Power"
+                        IsEnabled="{Binding SupportsPowerControl}"
+                        ToolTip="Power"
+                        AutomationProperties.Name="Power"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,18">
+
+                    <Viewbox Width="19" Height="19">
+
+                        <Path Data="M 12,2 L 12,11
+                                    M 6,5 A 9,9 0 1 0 18,5"
+                              Stroke="{DynamicResource RemotePowerBrush}"
+                              StrokeThickness="2.2"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round" />
+
+                    </Viewbox>
+
+                </Button>
+
+
+                <!-- Back / Home -->
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,22">
+
+                    <Button Style="{StaticResource PhysicalRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Back"
+                            ToolTip="Back"
+                            AutomationProperties.Name="Back"
+                            Margin="0,0,12,0">
+
+                        <Viewbox Width="22" Height="22">
+
+                            <Path Data="M 10,5 L 3,12 L 10,19
+                                        M 3,12 L 21,12"
+                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                  StrokeThickness="2.4"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" />
+
+                        </Viewbox>
+
+                    </Button>
+
+                    <Button Style="{StaticResource PhysicalRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Home"
+                            ToolTip="Home"
+                            AutomationProperties.Name="Home"
+                            Margin="12,0,0,0">
+
+                        <Viewbox Width="22" Height="22">
+
+                            <Path Data="M 2,11 L 12,2 L 22,11
+                                        M 5,9 L 5,21 L 10,21
+                                        L 10,14 L 14,14 L 14,21
+                                        L 19,21 L 19,9"
+                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                  StrokeThickness="2"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" />
+
+                        </Viewbox>
+
+                    </Button>
+
+                </StackPanel>
+
+
+                <!-- ========================================== -->
+                <!-- Directional Pad                            -->
+                <!-- ========================================== -->
+
+                <Grid Width="216"
+                      Height="220"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,24">
+
+                    <!-- Raised Shadow -->
+
+                    <Path Data="{StaticResource DirectionalPadGeometry}"
+                          Fill="{DynamicResource RemoteButtonShadowBrush}"
+                          VerticalAlignment="Top"
+                          HorizontalAlignment="Left"
+                          IsHitTestVisible="False">
+
+                        <Path.RenderTransform>
+                            <TranslateTransform Y="4" />
+                        </Path.RenderTransform>
+
+                    </Path>
+
+                    <!-- Connected Cross Background -->
+
+                    <Path Data="{StaticResource DirectionalPadGeometry}"
+                          Fill="{DynamicResource DirectionalPadBackgroundBrush}"
+                          Stroke="{DynamicResource DirectionalPadBorderBrush}"
+                          StrokeThickness="1"
+                          VerticalAlignment="Top"
+                          HorizontalAlignment="Left"
+                          IsHitTestVisible="False" />
+
+                    <!-- Interactive Directional Regions -->
+
+                    <Grid Width="216"
+                          Height="216"
+                          VerticalAlignment="Top">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="64" />
+                            <RowDefinition Height="88" />
+                            <RowDefinition Height="64" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="64" />
+                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="64" />
+                        </Grid.ColumnDefinitions>
+
+
+                        <!-- Up -->
+
+                        <Button Grid.Row="0"
+                                Grid.Column="1"
+                                Style="{StaticResource DirectionalButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="Up"
+                                ToolTip="Up"
+                                AutomationProperties.Name="Up"
+                                Margin="4">
+
+                            <Viewbox Width="20" Height="12">
+
+                                <Path Data="M 2,10 L 12,2 L 22,10"
+                                      Stroke="{DynamicResource DirectionalPadForegroundBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+
+                        <!-- Left -->
+
+                        <Button Grid.Row="1"
+                                Grid.Column="0"
+                                Style="{StaticResource DirectionalButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="Left"
+                                ToolTip="Left"
+                                AutomationProperties.Name="Left"
+                                Margin="4">
+
+                            <Viewbox Width="12" Height="20">
+
+                                <Path Data="M 10,2 L 2,12 L 10,22"
+                                      Stroke="{DynamicResource DirectionalPadForegroundBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+
+                        <!-- OK -->
+
+                        <Button Grid.Row="1"
+                                Grid.Column="1"
+                                Style="{StaticResource DirectionalSelectButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="Select"
+                                ToolTip="OK"
+                                AutomationProperties.Name="OK"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+
+                            <TextBlock Text="OK"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource DirectionalPadForegroundBrush}" />
+
+                        </Button>
+
+
+                        <!-- Right -->
+
+                        <Button Grid.Row="1"
+                                Grid.Column="2"
+                                Style="{StaticResource DirectionalButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="Right"
+                                ToolTip="Right"
+                                AutomationProperties.Name="Right"
+                                Margin="4">
+
+                            <Viewbox Width="12" Height="20">
+
+                                <Path Data="M 2,2 L 10,12 L 2,22"
+                                      Stroke="{DynamicResource DirectionalPadForegroundBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+
+                        <!-- Down -->
+
+                        <Button Grid.Row="2"
+                                Grid.Column="1"
+                                Style="{StaticResource DirectionalButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="Down"
+                                ToolTip="Down"
+                                AutomationProperties.Name="Down"
+                                Margin="4">
+
+                            <Viewbox Width="20" Height="12">
+
+                                <Path Data="M 2,2 L 12,10 L 22,2"
+                                      Stroke="{DynamicResource DirectionalPadForegroundBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+                    </Grid>
+
+                </Grid>
+
+
+                <!-- ========================================== -->
+                <!-- Replay / Sleep / Options                   -->
+                <!-- ========================================== -->
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,12">
+
+                    <!-- Instant Replay -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="InstantReplay"
+                            ToolTip="Instant replay"
+                            AutomationProperties.Name="Instant replay"
+                            Margin="0,0,8,0">
+
+                        <Viewbox Width="20" Height="20">
+
+                            <Path Data="M 4,4 L 4,11 L 11,11
+                                        M 4,11 A 9,9 0 1 1 9,21"
+                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                  StrokeThickness="2.2"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" />
+
+                        </Viewbox>
+
+                    </Button>
+
+
+                    <!-- Sleep Timer (Roku TV) -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Sleep"
+                            IsEnabled="{Binding IsTv}"
+                            ToolTip="Sleep timer"
+                            AutomationProperties.Name="Sleep timer"
+                            Margin="0,0,8,0">
+
+                        <Viewbox Width="19" Height="19">
+
+                            <Path Data="M 11,2
+                                        A 10,10 0 1 0 22,16
+                                        A 10,10 0 0 1 11,2 Z"
+                                  Fill="{DynamicResource TextPrimaryBrush}" />
+
+                        </Viewbox>
+
+                    </Button>
+
+
+                    <!-- Options -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Info"
+                            ToolTip="Options"
+                            AutomationProperties.Name="Options">
+
+                        <Viewbox Width="20" Height="20">
+
+                            <Path Data="M 12,2 L 12,22
+                                        M 3.34,7 L 20.66,17
+                                        M 3.34,17 L 20.66,7"
+                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                  StrokeThickness="3"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round" />
+
+                        </Viewbox>
+
+                    </Button>
+
+                </StackPanel>
+
+
+                <!-- ========================================== -->
+                <!-- Playback Controls                          -->
+                <!-- ========================================== -->
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,22">
+
+                    <!-- Rewind -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Rev"
+                            ToolTip="Rewind"
+                            AutomationProperties.Name="Rewind"
+                            Margin="0,0,8,0">
+
+                        <Viewbox Width="22" Height="18">
+
+                            <Path Data="M 12,3 L 2,12 L 12,21 Z
+                                        M 22,3 L 12,12 L 22,21 Z"
+                                  Fill="{DynamicResource TextPrimaryBrush}" />
+
+                        </Viewbox>
+
+                    </Button>
+
+
+                    <!-- Play / Pause -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Play"
+                            ToolTip="Play / Pause"
+                            AutomationProperties.Name="Play or pause"
+                            Margin="0,0,8,0">
+
+                        <Viewbox Width="22" Height="18">
+
+                            <Path Data="M 2,3 L 12,12 L 2,21 Z
+                                        M 15,3 L 18,3 L 18,21 L 15,21 Z
+                                        M 21,3 L 24,3 L 24,21 L 21,21 Z"
+                                  Fill="{DynamicResource TextPrimaryBrush}" />
+
+                        </Viewbox>
+
+                    </Button>
+
+
+                    <!-- Fast Forward -->
+
+                    <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                            Command="{Binding KeyPressCommand}"
+                            CommandParameter="Fwd"
+                            ToolTip="Fast forward"
+                            AutomationProperties.Name="Fast forward">
+
+                        <Viewbox Width="22" Height="18">
+
+                            <Path Data="M 2,3 L 12,12 L 2,21 Z
+                                        M 12,3 L 22,12 L 12,21 Z"
+                                  Fill="{DynamicResource TextPrimaryBrush}" />
+
+                        </Viewbox>
+
+                    </Button>
+
+                </StackPanel>
+
+
+                <!-- ========================================== -->
+                <!-- Volume Controls                            -->
+                <!-- ========================================== -->
+
+                <StackPanel Visibility="{Binding SupportsVolumeControl,
+                                Converter={StaticResource BooleanToVisibilityConverter}}"
+                            Margin="0,0,0,22">
+
+                    <TextBlock Text="VOLUME"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10" />
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+
+                        <!-- Volume Down -->
+
+                        <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="VolumeDown"
+                                ToolTip="Volume down"
+                                AutomationProperties.Name="Volume down"
+                                Margin="0,0,8,0">
+
+                            <Viewbox Width="18" Height="18">
+
+                                <Path Data="M 3,12 L 21,12"
+                                      Stroke="{DynamicResource TextPrimaryBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+
+                        <!-- Mute -->
+
+                        <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="VolumeMute"
+                                ToolTip="Mute"
+                                AutomationProperties.Name="Mute"
+                                Margin="0,0,8,0">
+
+                            <Viewbox Width="20" Height="20">
+
+                                <Path Data="M 2,9 L 6,9 L 12,4
+                                            L 12,20 L 6,15 L 2,15 Z
+                                            M 16,9 L 22,15
+                                            M 22,9 L 16,15"
+                                      Stroke="{DynamicResource TextPrimaryBrush}"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+
+                        <!-- Volume Up -->
+
+                        <Button Style="{StaticResource CompactRemoteButtonStyle}"
+                                Command="{Binding KeyPressCommand}"
+                                CommandParameter="VolumeUp"
+                                ToolTip="Volume up"
+                                AutomationProperties.Name="Volume up">
+
+                            <Viewbox Width="18" Height="18">
+
+                                <Path Data="M 3,12 L 21,12
+                                            M 12,3 L 12,21"
+                                      Stroke="{DynamicResource TextPrimaryBrush}"
+                                      StrokeThickness="3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+
+                            </Viewbox>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+
+                <!-- Remote Branding -->
+
+                <StackPanel HorizontalAlignment="Center"
+                            Margin="0,8,0,0">
+
+                    <TextBlock Text="FROSTBYT3"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               HorizontalAlignment="Center" />
+
+                    <TextBlock Text="ROKU REMOTE"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               HorizontalAlignment="Center"
+                               Margin="0,3,0,0" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+
+        <!-- ================================================== -->
+        <!-- Status Footer                                      -->
+        <!-- ================================================== -->
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,12,0,0">
+
+            <Border Height="1"
+                    Background="{DynamicResource BorderBrush}"
+                    Margin="0,0,0,12" />
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding StatusMessage}"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Column="1"
+                           Text="Frostbyt3 Gaming"
+                           Style="{StaticResource MutedTextStyle}"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0" />
+
+            </Grid>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

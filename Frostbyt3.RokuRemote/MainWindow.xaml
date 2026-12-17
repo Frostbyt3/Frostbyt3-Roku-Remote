@@ -1,0 +1,46 @@
+﻿<Window x:Class="Frostbyt3.RokuRemote.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Frostbyt3.RokuRemote.Source.ViewModels"
+        xmlns:views="clr-namespace:Frostbyt3.RokuRemote.Source.Views"
+        Title="{Binding WindowTitle, FallbackValue='Frostbyt3 Roku Remote'}"
+        Width="460"
+        Height="740"
+        MinWidth="400"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+
+        <!-- ViewModel-to-View Mapping -->
+
+        <DataTemplate DataType="{x:Type vm:DeviceSelectionViewModel}">
+            <views:DeviceSelectionView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:RemoteViewModel}">
+            <views:RemoteView />
+        </DataTemplate>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <!-- Active View -->
+
+        <ContentControl Content="{Binding CurrentView}"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"
+                        Focusable="False" />
+
+    </Grid>
+
+</Window>
