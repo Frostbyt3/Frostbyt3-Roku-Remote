@@ -8,6 +8,19 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Resources\Icons\icon.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64</Platforms>
+
+    <AssemblyTitle>Frostbyt3 Roku Remote</AssemblyTitle>
+    <Product>Frostbyt3 Roku Remote</Product>
+    <Company>Frostbyt3 Gaming LLC</Company>
+    <Authors>Frostbyt3 Gaming</Authors>
+    <Description>A native Windows remote control application for Roku devices.</Description>
+    <Copyright>Copyright © 2026 Frostbyt3 Gaming LLC</Copyright>
+
+    <Version>0.0.1</Version>
+    <AssemblyVersion>0.0.1.0</AssemblyVersion>
+    <FileVersion>0.0.1.0</FileVersion>
+    <InformationalVersion>0.0.1</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>
