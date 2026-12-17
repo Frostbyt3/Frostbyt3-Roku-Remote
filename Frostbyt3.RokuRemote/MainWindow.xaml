@@ -1,15 +1,18 @@
 ﻿<Window x:Class="Frostbyt3.RokuRemote.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:vm="clr-namespace:Frostbyt3.RokuRemote.Source.ViewModels"
         xmlns:views="clr-namespace:Frostbyt3.RokuRemote.Source.Views"
         Title="{Binding WindowTitle, FallbackValue='Frostbyt3 Roku Remote'}"
         Width="460"
-        Height="740"
+        Height="758"
         MinWidth="400"
         MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="False"
         Background="{DynamicResource BackgroundBrush}"
         Foreground="{DynamicResource TextPrimaryBrush}"
         FontFamily="Segoe UI"
@@ -17,6 +20,14 @@
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="36"
+                            ResizeBorderThickness="0"
+                            GlassFrameThickness="0"
+                            CornerRadius="8"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
 
@@ -30,17 +41,182 @@
             <views:RemoteView />
         </DataTemplate>
 
+        <!-- Window Caption Button -->
+
+        <Style x:Key="CaptionButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome"
+                    Value="True" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBackground"
+                                Background="{TemplateBinding Background}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#20FFFFFF" />
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#30FFFFFF" />
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+        <!-- Close Caption Button -->
+
+        <Style x:Key="CloseCaptionButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource CaptionButtonStyle}">
+
+            <Style.Triggers>
+
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+
+            </Style.Triggers>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBackground"
+                                Background="{TemplateBinding Background}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#C42B1C" />
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#A32218" />
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
     </Window.Resources>
 
-    <Grid>
+    <Border BorderBrush="#303030"
+            BorderThickness="1"
+            CornerRadius="8">
 
-        <!-- Active View -->
+        <Grid>
 
-        <ContentControl Content="{Binding CurrentView}"
-                        HorizontalContentAlignment="Stretch"
-                        VerticalContentAlignment="Stretch"
-                        Focusable="False" />
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-    </Grid>
+            <!-- Custom Title Bar -->
+
+            <Grid Grid.Row="0"
+                  Background="{DynamicResource BackgroundBrush}">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding Title,
+                                  RelativeSource={RelativeSource AncestorType=Window}}"
+                           Margin="12,0,8,0"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           TextTrimming="CharacterEllipsis" />
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal">
+
+                    <!-- Minimize -->
+
+                    <Button Style="{StaticResource CaptionButtonStyle}"
+                            Click="MinimizeButton_Click"
+                            ToolTip="Minimize"
+                            AutomationProperties.Name="Minimize">
+
+                        <Path Data="M 0,0 L 10,0"
+                              Stroke="{Binding Foreground,
+                                       RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1" />
+
+                    </Button>
+
+                    <!-- Close -->
+
+                    <Button Style="{StaticResource CloseCaptionButtonStyle}"
+                            Click="CloseButton_Click"
+                            ToolTip="Close"
+                            AutomationProperties.Name="Close">
+
+                        <Path Data="M 0,0 L 10,10 M 10,0 L 0,10"
+                              Stroke="{Binding Foreground,
+                                       RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1" />
+
+                    </Button>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- Active View -->
+
+            <ContentControl Grid.Row="1"
+                            Content="{Binding CurrentView}"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            Focusable="False" />
+
+        </Grid>
+
+    </Border>
 
 </Window>

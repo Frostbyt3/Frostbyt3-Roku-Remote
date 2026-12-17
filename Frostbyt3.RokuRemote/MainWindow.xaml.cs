@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Windows;
+using System.Runtime.InteropServices;
+using System.Windows.Interop;
 using Frostbyt3.RokuRemote.Source.ViewModels;
 
 namespace Frostbyt3.RokuRemote;
@@ -41,5 +43,49 @@ public partial class MainWindow : Window
                 MessageBoxImage.Error
             );
         }
+    }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+
+    private enum DwmWindowCornerPreference
+    {
+        Default = 0,
+        DoNotRound = 1,
+        Round = 2,
+        RoundSmall = 3
+    }
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(
+        IntPtr hwnd,
+        int attribute,
+        ref DwmWindowCornerPreference value,
+        int size);
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
+            return;
+
+        var hwnd = new WindowInteropHelper(this).Handle;
+        var preference = DwmWindowCornerPreference.Round;
+
+        DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            ref preference,
+            sizeof(int));
     }
 }
